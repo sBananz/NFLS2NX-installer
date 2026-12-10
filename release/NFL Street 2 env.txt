@@ -1,0 +1,93 @@
+#  =====================================================================
+#   NFL Street 2 for Nintendo Switch (NFLS2NX) -- settings
+#  =====================================================================
+#
+#  One setting per line: NAME=value. A line starting with '#' is ignored.
+#  Changes take effect the next time you start the game.
+
+# --- Picture ----------------------------------------------------------
+# Widescreen: 1 = true 16:9 (the game shows more at the sides),
+# 0 = the original 4:3 picture with black bars.
+RECOMP_WIDESCREEN=1
+# The game is told the TV is widescreen, so it uses its own 16:9 camera
+# (keep at 1 with RECOMP_WIDESCREEN=1).
+NFLS2NX_NATIVE_WIDE=1
+# Anti-aliasing (smoother edges): 1 = on, 0 = off.
+RECOMP_MSAA=1
+# Texture sharpness at an angle: 1, 2, 4, 8 or 16.
+RECOMP_ANISO=4
+# Rendering resolution: 720 or 1080 (1080 costs speed).
+RECOMP_HANDHELD_RES=720
+RECOMP_DOCKED_RES=720
+# Frame rate and CPU load in the top-left corner: 1 = show, 0 = hide.
+RECOMP_FPS_OVERLAY=0
+XBOX_SHOW_FPS=0
+
+# --- Video standard ---------------------------------------------------
+# This is the PAL (European) game: it runs at 50 frames a second.
+# 1 = also offer the game's PAL-60 mode (then set RECOMP_VBLANK_HZ=60 too).
+#RECOMP_PAL60=1
+#RECOMP_VBLANK_HZ=60
+
+# --- Controls ---------------------------------------------------------
+# Face buttons: game (default) = in the menus by the letters (Switch A
+# confirms); in a match by position like the Xbox pad (Switch B = Xbox A,
+# A = B, Y = X, X = Y), with the on-screen prompts drawn to match.
+# all = Switch A is the Xbox A everywhere; 0 = by position everywhere.
+#NFLS2NX_MENU_AB=game
+
+# --- Clocks -----------------------------------------------------------
+# 0 = the Switch's normal clocks. NFLS2NX is made to run at these; it does
+# not overclock.
+NFLS2NX_CPU_MHZ=0
+NFLS2NX_GPU_MHZ=0
+NFLS2NX_MEM_MHZ=0
+NFLS2NX_CLOCK_FORCE=0
+
+# --- Log (NFLS2NX.log beside the .nro) --------------------------------
+# error = problems only. Set info for a detailed log to send with a bug
+# report (slightly slower).
+RECOMP_LOG_LEVEL=error
+# 1 = every log line written at once (nothing lost if the game hangs).
+#NFLS2NX_LOG_UNBUFFERED=1
+
+#  =====================================================================
+#   Advanced: the port's tuning. Leave these as they are.
+#  =====================================================================
+RECOMP_GPU=vk
+RECOMP_VK_PRESENT=1
+RECOMP_HDTEX=0
+RECOMP_TEX_DXT_NATIVE=1
+RECOMP_TEX_RECHECK=16
+NFLS2NX_VK_THREAD=0
+NFLS2NX_VK_THREAD_CORE=2
+NFLS2NX_VK_SLOTS=3
+NFLS2NX_HOSTPTR_TEST=0
+NFLS2NX_HOSTPTR_KEEP=0
+NFLS2NX_CONST_RANGE=1
+NFLS2NX_UPLOAD_CACHED=1
+NFLS2NX_EDGE_PIN=1
+RECOMP_VSH_RAW=0
+RECOMP_VSH_RAW_CHECK=0
+NFLS2NX_FETCH_ASYNC=1
+NFLS2NX_FETCH_MIN=8
+NFLS2NX_IDX_RANGE=1
+NFLS2NX_PB_FAST=1
+RECOMP_PB_HIST=0
+
+#  =====================================================================
+#   Diagnostics (for development; off for play)
+#  =====================================================================
+# Sampling profiler ([GPROF]; needs the NFLS2NX.sym of the same build).
+NFLS2NX_GUEST_PROF=0
+#NFLS2NX_GUEST_PROF_SEC=10
+NFLS2NX_CPU_STATS=0
+RECOMP_TEX_STATS=0
+#RECOMP_SWM_STATS=1
+#RECOMP_KERNEL_LOG_BUDGET=3000
+#RECOMP_FRAME_TRACE=pad
+#RECOMP_PAD_LOG=1
+#RECOMP_XINPUT_LOG=1
+#RECOMP_SAVE_TRACE=1
+#RECOMP_IO_LOG=1
+#NFLS2NX_DRAW_BREAKDOWN=1

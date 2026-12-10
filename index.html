@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFLS2NX — Switch installer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Builds the Nintendo Switch package of NFL Street 2 (NFLS2NX) from your own PAL Xbox copy, in your browser.">
+  <meta name="theme-color" content="#121010">
+  <!-- Layout and flow adapted from SSX3NX-installer, itself from defjam-sw-installer (R-drg), the-simpsons-game-nx-installer
+       and nfsmw-nx-installer by StevensND (GPL-3.0). -->
+  <style>
+    :root { --bg: #121010; --panel: rgba(30, 25, 22, .9); --inset: rgba(10, 8, 7, .9); --text: #f6f1ea;
+      --muted: #b9afa4; --accent: #f26b1d; --accent-hover: #ff8a3d; --on-accent: #fff; --ice: #ffd9b8;
+      --good: #57c27e; --bad: #ff5b54; --link: #ffb070;
+      --line: rgba(255, 255, 255, .1); --gap: clamp(8px, 1.1vh, 14px); --pad: clamp(10px, 1.5vh, 18px); }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--bg); }
+    body { margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(242, 107, 29, .2), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(29, 66, 138, .22), transparent 60%), var(--bg);
+      background-attachment: fixed;
+      font: clamp(15px, 1.7vh, 16px)/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { width: 100%; max-width: 860px; margin: 0 auto; padding: clamp(16px, 3vh, 36px) 16px;
+      display: flex; flex-direction: column; gap: calc(var(--gap) * 1.4); }
+    .languages { display: flex; justify-content: center; gap: 8px; }
+    .languages button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 4px;
+      padding: 3px 10px; font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.4; cursor: pointer; margin: 0;
+      box-shadow: none; text-transform: none; }
+    .languages button[aria-pressed="true"] { color: #fff; border-color: var(--accent); background: rgba(242, 107, 29, .25); }
+    .wordmark { text-align: center; margin: calc(var(--gap) * 1.2) 0 0; font-weight: 900; font-style: italic;
+      font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 1; letter-spacing: -.02em; color: var(--ice);
+      text-shadow: 0 4px 24px rgba(242, 107, 29, .35); }
+    .wordmark span { color: var(--accent); }
+    h1 { font-weight: 800; text-align: center; font-size: clamp(1.1rem, 3.6vw, 1.6rem); line-height: 1.2;
+      margin: calc(var(--gap) * .6) 0 0; text-wrap: balance; }
+    h1 .tag { display: inline-block; background: #e60012; color: var(--on-accent); padding: .05em .4em .1em;
+      border-radius: 3px; transform: skewX(-8deg); }
+    p.lead { color: #dbe5f1; text-align: center; margin: var(--gap) auto 0; max-width: 680px; text-wrap: balance; }
+    p.lead strong { white-space: nowrap; }
+    section { position: relative; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+      border-radius: 6px; padding: var(--pad) calc(var(--pad) + 4px); box-shadow: 0 12px 32px rgba(0, 0, 0, .4); }
+    h2 { font-weight: 800; font-size: 1.2em; margin: 0 0 calc(var(--pad) * .5); color: var(--ice); }
+    button, label.button { display: inline-block; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 4px;
+      padding: .55em 1.1em; font-family: inherit; font-size: 1em; font-weight: 800; line-height: 1.3; cursor: pointer;
+      margin: 4px 8px 4px 0; transition: background .12s, transform .12s; box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+    button:not(:disabled):hover, label.button:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    button:focus-visible, label.button:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
+    button:disabled { background: #3a332e; color: #8d847b; cursor: default; box-shadow: none; }
+    input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .hint { margin: calc(var(--pad) * .5) 0 0; }
+    .chosen { color: var(--muted); margin-top: calc(var(--pad) * .35); word-break: break-all; }
+    .choices { display: grid; justify-items: start; row-gap: calc(var(--pad) * .4); }
+    .choices button { margin: 0; }
+    .choices button + .flow { margin-top: calc(var(--pad) * .7); }
+    .flow { margin: 0; font-weight: 700; }
+    .detected { margin-top: calc(var(--pad) * .7); background: var(--inset); border: 1px solid var(--line); border-radius: 4px;
+      padding: 10px 16px; }
+    .detected.good { border-color: var(--good); }
+    .detected.bad { border-color: var(--bad); }
+    .detected .title { font-size: 1.15rem; font-weight: 800; }
+    .detected .state { color: var(--muted); }
+    .detected .state.good { color: var(--good); }
+    .detected .state.bad { color: var(--bad); }
+    .fingerprint { font: 12px ui-monospace, monospace; word-break: break-all; user-select: all; margin-top: 4px; }
+    progress { width: 100%; height: 12px; margin-top: calc(var(--pad) * .7); accent-color: var(--accent); }
+    #log { font: 13px/1.45 ui-monospace, monospace; color: var(--muted); white-space: pre-wrap; max-height: 96px; overflow: auto;
+      margin: 8px 0 0; }
+    .error { color: var(--bad); }
+    ol { margin: 0; padding-left: 20px; }
+    li + li { margin-top: 4px; }
+    code { background: rgba(0, 0, 0, .45); border: 1px solid var(--line); padding: 1px 5px; border-radius: 3px; color: #fff;
+      font-weight: 700; overflow-wrap: anywhere; }
+    a { color: var(--link); font-weight: 700; text-underline-offset: 2px; }
+    a:hover { color: #ffd0a6; }
+    footer { display: flex; flex-direction: column; gap: var(--gap); text-align: center; }
+    .source { margin: 0; font-weight: 800; }
+    .source a { text-decoration: none; margin: 0 10px; display: inline-block; }
+    .source a:hover, .source a:focus-visible { text-decoration: underline; }
+    .credits, .legal { margin: 0; font-size: clamp(12px, 1.35vh, 13.5px); line-height: 1.5; text-wrap: pretty; }
+    .credits { color: #e0d8cf; }
+    .legal { color: #b5aba0; background: rgba(10, 8, 7, .8); border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <nav class="languages" id="languages" aria-label="Language"></nav>
+    <div class="wordmark" aria-hidden="true">NFLS2<span>NX</span></div>
+    <h1>NFL Street 2 · <span class="tag">Nintendo Switch</span> installer</h1>
+    <p class="lead" data-i18n-html="lead">Makes the <strong>Nintendo Switch</strong> package of <strong>NFL Street 2</strong> from your
+      own <strong>PAL (European) Xbox</strong> copy. Everything runs in <strong>this browser</strong>: your game files are never uploaded.</p>
+  </header>
+
+  <section>
+    <h2 data-i18n="step1">1. Choose your game</h2>
+    <label class="button" for="iso" data-i18n="formatIso">Disc image (.iso)</label>
+    <label class="button" for="folder" data-i18n="formatFolder">Game folder</label>
+    <input id="iso" type="file" accept=".iso,.xiso">
+    <input id="folder" type="file" webkitdirectory>
+    <p class="hint" data-i18n-html="formatHint">A full disc dump or an xiso both work. For the <strong>game folder</strong>, select the
+      folder that contains <code>default.xbe</code> and the disc's folders.</p>
+    <div class="chosen" id="chosen">Nothing chosen yet.</div>
+  </section>
+
+  <section>
+    <h2 data-i18n="step2">2. Create the package</h2>
+    <div class="choices">
+      <p class="flow" data-i18n-html="step2First">Installing for the first time (about 2.1 GB):</p>
+      <button id="create" disabled data-i18n="create">Create NFLS2NX.zip</button>
+      <p class="flow" data-i18n-html="step2Update">Already installed, and you only want the new version:</p>
+      <button id="update" disabled data-i18n="createUpdate">Create NFLS2NX-update.zip</button>
+    </div>
+    <div class="detected" id="detected" hidden>
+      <div class="title" id="detectedTitle"></div>
+      <div class="state" id="detectedState"></div>
+      <div class="fingerprint" id="fingerprint" hidden></div>
+    </div>
+    <progress id="bar" max="1" value="0" hidden></progress>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="step3">3. Copy it to the Switch</h2>
+    <ol>
+      <li data-i18n-html="step3Extract">Extract the downloaded <code>.zip</code> to the root of the SD card: you get
+        <code>sdmc:/switch/nfls2nx/</code>.</li>
+      <li data-i18n-html="step3Start">Hold <strong>R</strong> while starting any installed game to open the
+        <strong>Homebrew Menu</strong>, then start <strong>NFL Street 2 (NFLS2NX)</strong>.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p class="source">
+      <a href="https://github.com/sBananz/nflstreet2" target="_blank" rel="noopener" data-i18n="sourceCode">Source code</a>
+      <a href="https://github.com/sBananz/nflstreet2/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/sBananz/NFLS2NX-installer" target="_blank" rel="noopener" data-i18n="installerSource">Installer source</a>
+    </p>
+    <p class="credits" data-i18n-html="credits"></p>
+    <p class="legal" data-i18n="legal"></p>
+  </footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

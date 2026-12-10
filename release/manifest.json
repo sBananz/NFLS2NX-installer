@@ -1,0 +1,14 @@
+{
+  "version": "0.9.0",
+  "builds": [
+    {
+      "edition": "PAL (European) release",
+      "xbe_sha256": "cfebd8a82f7e9269c638b7ca0b96fd390a17235a1338a0a68b9c12e885ee1786",
+      "xbe_sha1": "2a80d187bb13299cb90035a51d4874e07fc5b6e3",
+      "xbe_size": 2981888,
+      "nro": "NFLS2NX.nro",
+      "nro_sha256": "44bd82598af834a1502dd9b24578ef5a9cffead0b152682616b5f80e10daf60c",
+      "settings": "NFL Street 2 env.txt"
+    }
+  ]
+}
