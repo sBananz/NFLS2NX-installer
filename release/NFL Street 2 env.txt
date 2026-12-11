@@ -35,6 +35,9 @@ XBOX_SHOW_FPS=0
 # A = B, Y = X, X = Y), with the on-screen prompts drawn to match.
 # all = Switch A is the Xbox A everywhere; 0 = by position everywhere.
 #NFLS2NX_MENU_AB=game
+# Rumble strength in percent, for every connected controller (Pro
+# Controller, Joy-Cons, handheld): 100 = full, 0 = off.
+NFLS2NX_RUMBLE=100
 
 # --- Clocks -----------------------------------------------------------
 # 0 = the Switch's normal clocks. NFLS2NX is made to run at these; it does
